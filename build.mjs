@@ -17,8 +17,10 @@ import path from 'node:path';
 const [,, src, out] = process.argv;
 if (!src || !out) { console.error('Χρήση: node build.mjs <πηγή.html> <έξοδος.html>'); process.exit(2); }
 
-const FOOTER_OLD = '<footer>Σχεδιασμός-Υλοποίηση Χρήστος Γεωργακόπουλος - 2026</footer>';
-const FOOTER_NEW = '<footer>Σχεδιασμός - Υλοποίηση : Χρήστος Γεωργακόπουλος/2026 - Προσφορά προς τα μέλη ΤΕΕ Ηλείας</footer>';
+// Το footer εντοπίζεται με regex και όχι με ακριβές κείμενο, ώστε μικροαλλαγές
+// στη διατύπωσή του (π.χ. προσθήκη ©) να μη σπάνε το build του κλώνου.
+const FOOTER_RE  = /<footer>[^<]*Γεωργακόπουλος[^<]*<\/footer>/;
+const FOOTER_NEW = '<footer>Σχεδιασμός - Υλοποίηση : © Χρήστος Γεωργακόπουλος/2026 - Προσφορά προς τα μέλη ΤΕΕ Ηλείας</footer>';
 
 const fail = m => { console.error('✗ ΑΠΟΤΥΧΙΑ BUILD: ' + m); process.exit(1); };
 
@@ -33,8 +35,8 @@ const re = /(?:<!--@SYN-->|\/\*@SYN\*\/)[\s\S]*?(?:<!--@\/SYN-->|\/\*@\/SYN\*\/)
 html = html.replace(re, '');
 
 // --- 2. footer ---
-if (!html.includes(FOOTER_OLD)) fail('δεν βρέθηκε το αναμενόμενο footer στην πηγή');
-html = html.replace(FOOTER_OLD, FOOTER_NEW);
+if (!FOOTER_RE.test(html)) fail('δεν βρέθηκε το footer της εφαρμογής στην πηγή');
+html = html.replace(FOOTER_RE, () => FOOTER_NEW);
 
 // --- 3. έλεγχοι ασφαλείας ---
 const forbidden = [
