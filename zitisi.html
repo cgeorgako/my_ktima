@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>my_ktima — Αίτηση κωδικού πρόσβασης</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{display:flex;align-items:center;justify-content:center;padding:28px 16px;
+    font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;color:#e8edf3;
+    background:radial-gradient(900px 500px at 50% -10%,rgba(212,167,44,.18),transparent 60%),
+      radial-gradient(700px 400px at 100% 100%,rgba(45,180,170,.10),transparent 60%),#0b0f16}
+  .card{width:100%;max-width:520px;padding:40px 36px 32px;text-align:center;
+    background:linear-gradient(180deg,#161c26,#11161e);border:1px solid rgba(212,167,44,.28);
+    border-top:3px solid #d4a72c;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+  .brand{margin:0;font-family:"Trebuchet MS","Segoe UI",Verdana,sans-serif;font-size:2.8rem;font-weight:800;
+    line-height:1.05;letter-spacing:.02em;background:linear-gradient(135deg,#f6d878,#d4a72c 55%,#b8861b);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#d4a72c}
+  .brand .us{color:#2db4aa;-webkit-text-fill-color:#2db4aa;font-weight:300}
+  .rule{width:64px;height:3px;margin:12px auto 14px;border-radius:2px;background:linear-gradient(90deg,#d4a72c,#2db4aa)}
+  h2{margin:0 0 6px;font-size:1.1rem;font-weight:600;letter-spacing:.03em}
+  .hint{margin:0 0 22px;font-size:.92rem;color:#8b97a8}
+  form{text-align:left}
+  label.f{display:block;margin:0 0 14px;font-size:.82rem;color:#aab4c2;letter-spacing:.02em}
+  input[type=text],input[type=email],select{display:block;width:100%;margin-top:6px;padding:13px 14px;font:inherit;font-size:16px;
+    color:#f1f4f8;background:#0b0f16;border:1px solid rgba(255,255,255,.12);border-radius:8px;outline:0;
+    transition:border-color .15s,box-shadow .15s}
+  input:focus,select:focus{border-color:#d4a72c;box-shadow:0 0 0 3px rgba(212,167,44,.18)}
+  select option{background:#0b0f16}
+  .consent{display:flex;gap:10px;align-items:flex-start;margin:6px 0 20px;font-size:.8rem;color:#8b97a8;line-height:1.45;cursor:pointer}
+  .consent input{margin-top:2px;width:18px;height:18px;flex:none;accent-color:#d4a72c}
+  .hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+  button{width:100%;padding:15px;border:0;border-radius:8px;cursor:pointer;font:inherit;font-size:15px;font-weight:700;
+    letter-spacing:.12em;color:#0b0f16;background:linear-gradient(135deg,#f0cb62,#d4a72c);
+    box-shadow:0 8px 20px rgba(212,167,44,.25);transition:transform .12s,filter .12s}
+  button:hover{filter:brightness(1.05);transform:translateY(-1px)}
+  button:disabled{opacity:.6;cursor:wait;transform:none}
+  .msg{margin:16px 0 0;padding:12px 14px;border-radius:8px;font-size:.92rem;text-align:center;display:none}
+  .msg.err{display:block;background:rgba(220,70,70,.12);border:1px solid rgba(220,70,70,.4);color:#ffb4b4}
+  .msg.ok{display:block;background:rgba(45,180,170,.12);border:1px solid rgba(45,180,170,.4);color:#a6ece6}
+  .back{display:inline-block;margin-top:20px;font-size:.88rem;color:#d4a72c;text-decoration:none}
+  .back:hover{text-decoration:underline}
+  .done{display:none;text-align:center;padding:10px 0}
+  .done p{color:#cfd6e0;line-height:1.55}
+</style>
+</head>
+<body>
+<main class="card">
+  <h1 class="brand">my<span class="us">_</span>ktima</h1>
+  <div class="rule"></div>
+  <h2>Αίτηση κωδικού πρόσβασης</h2>
+  <p class="hint">Συμπληρώστε τα στοιχεία σας και θα επικοινωνήσουμε μαζί σας στο email που θα δηλώσετε.</p>
+
+  <form id="f" novalidate autocomplete="on">
+    <label class="f">Ονοματεπώνυμο
+      <input type="text" name="name" required maxlength="120" autocomplete="name">
+    </label>
+    <label class="f">Αριθμός Μητρώου ΤΕΕ
+      <input type="text" name="amtee" required inputmode="numeric" pattern="[0-9]{1,8}" maxlength="8">
+    </label>
+    <label class="f">Ειδικότητα Μηχανικού
+      <select name="specialty" required>
+        <option value="" selected disabled>— Επιλέξτε —</option>
+        <option>Πολιτικός Μηχανικός</option>
+        <option>Αρχιτέκτων Μηχανικός</option>
+        <option>Μηχανολόγος Μηχανικός</option>
+        <option>Ηλεκτρολόγος Μηχανικός</option>
+        <option>Ηλεκτρονικός Μηχανικός</option>
+        <option>Χημικός Μηχανικός</option>
+        <option>Αγρονόμος Τοπογράφος Μηχανικός</option>
+        <option>Μηχανικός Χωροταξίας και Ανάπτυξης</option>
+        <option>Μηχανικός Περιβάλλοντος</option>
+        <option>Μηχανικός Παραγωγής και Διοίκησης</option>
+        <option>Ναυπηγός Μηχανικός</option>
+        <option>Μεταλλειολόγος Μηχανικός</option>
+        <option>Άλλη</option>
+      </select>
+    </label>
+    <label class="f">Έδρα εργασίας
+      <input type="text" name="seat" required maxlength="120" autocomplete="address-level2">
+    </label>
+    <label class="f">Email
+      <input type="email" name="email" required maxlength="160" autocomplete="email">
+    </label>
+    <div class="hp" aria-hidden="true"><label>Μην συμπληρώσετε<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <label class="consent">
+      <input type="checkbox" name="consent" required>
+      <span>Συναινώ στην αποθήκευση των παραπάνω στοιχείων μου αποκλειστικά για την αποστολή κωδικού πρόσβασης και την ενημέρωσή μου σχετικά με την προσφορά προς τα μέλη του ΤΕΕ Ηλείας.</span>
+    </label>
+    <button type="submit" id="btn">ΑΠΟΣΤΟΛΗ ΑΙΤΗΜΑΤΟΣ</button>
+    <p id="msg" class="msg" role="alert"></p>
+  </form>
+
+  <div id="done" class="done">
+    <h2>Το αίτημά σας καταχωρίστηκε</h2>
+    <p>Θα λάβετε τον κωδικό πρόσβασης στο email που δηλώσατε.</p>
+  </div>
+  <a class="back" href="./">← Επιστροφή στην είσοδο</a>
+</main>
+
+<script>
+  // Η τιμή αντικαθίσταται κατά το build από τη μεταβλητή αποθετηρίου APPS_SCRIPT_URL.
+  const ENDPOINT = "__APPS_SCRIPT_URL__";
+  const f = document.getElementById("f"), msg = document.getElementById("msg"), btn = document.getElementById("btn");
+  function show(text, cls){ msg.textContent = text; msg.className = "msg " + cls; }
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    msg.className = "msg";
+    const d = Object.fromEntries(new FormData(f));
+    d.name = (d.name||"").trim().replace(/\s+/g," ");
+    d.seat = (d.seat||"").trim();
+    d.email = (d.email||"").trim();
+    d.amtee = (d.amtee||"").trim();
+    if (d.name.length < 5 || !d.name.includes(" ")) return show("Συμπληρώστε ονοματεπώνυμο (όνομα και επώνυμο).", "err");
+    if (!/^[0-9]{1,8}$/.test(d.amtee)) return show("Ο Αριθμός Μητρώου ΤΕΕ πρέπει να περιέχει μόνο ψηφία.", "err");
+    if (!d.specialty) return show("Επιλέξτε ειδικότητα.", "err");
+    if (!d.seat) return show("Συμπληρώστε την έδρα εργασίας.", "err");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) return show("Το email δεν είναι έγκυρο.", "err");
+    if (!f.consent.checked) return show("Απαιτείται η συγκατάθεσή σας για την καταχώριση.", "err");
+    if (ENDPOINT.indexOf("__APPS") === 0 || !ENDPOINT) return show("Η φόρμα δεν έχει ρυθμιστεί ακόμη. Δοκιμάστε αργότερα.", "err");
+    btn.disabled = true;
+    try {
+      // text/plain ώστε να αποφεύγεται το CORS preflight προς το Apps Script
+      await fetch(ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ name:d.name, amtee:d.amtee, specialty:d.specialty, seat:d.seat, email:d.email, website:d.website||"" }) });
+      f.style.display = "none"; document.querySelector(".hint").style.display = "none";
+      document.getElementById("done").style.display = "block";
+    } catch (err) {
+      show("Δεν ήταν δυνατή η αποστολή. Ελέγξτε τη σύνδεσή σας και προσπαθήστε ξανά.", "err");
+      btn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>

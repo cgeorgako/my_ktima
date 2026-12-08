@@ -65,6 +65,14 @@ jobs:
             --template-error "Λάθος κωδικός" --template-remember "Να με θυμάσαι σε αυτή τη συσκευή" \
             --template-color-primary "#d4a72c" --template-color-secondary "#0d1117"
 
+      - name: Σελίδα αίτησης κωδικού (μη κρυπτογραφημένη, χωρίς περιεχόμενο της εφαρμογής)
+        env:
+          APPS_SCRIPT_URL: ${{ vars.APPS_SCRIPT_URL }}
+        run: |
+          if [ -z "$APPS_SCRIPT_URL" ]; then echo "::warning::Λείπει η μεταβλητή APPS_SCRIPT_URL· η φόρμα θα εμφανίζει «δεν έχει ρυθμιστεί»"; fi
+          node -e 'const fs=require("fs");fs.writeFileSync("site/zitisi.html",fs.readFileSync("zitisi.html","utf8").replace("__APPS_SCRIPT_URL__",process.env.APPS_SCRIPT_URL||"__APPS_SCRIPT_URL__"))'
+          test -s site/zitisi.html
+
       - name: Έλεγχος ότι η σελίδα είναι πράγματι κρυπτογραφημένη
         run: |
           test -s site/index.html

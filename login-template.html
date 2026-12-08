@@ -272,6 +272,9 @@
                 transform: translateY(-1px);
                 box-shadow: 0 12px 26px rgba(212, 167, 44, 0.35);
             }
+            .request-link { display: block; margin-top: 20px; font-size: 0.92rem; color: #aab4c2; text-decoration: none; }
+            .request-link strong { color: #d4a72c; font-weight: 600; border-bottom: 1px solid rgba(212, 167, 44, 0.5); }
+            .request-link:hover strong { color: #f0cb62; border-bottom-color: #f0cb62; }
             .login-foot { margin-top: 22px; font-size: 0.78rem; color: #5d6877; }
             @media (max-width: 480px) {
                 .staticrypt-form { padding: 36px 24px 30px; }
@@ -321,6 +324,7 @@
                         </label>
 
                         <input type="submit" class="staticrypt-decrypt-button" value="/*[|template_button|]*/0" />
+                        <a class="request-link" href="zitisi.html">Δεν έχεις κωδικό; <strong>Ζήτα τον εδώ</strong></a>
                     </form>
                 </div>
             </div>
