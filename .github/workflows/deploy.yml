@@ -58,7 +58,7 @@ jobs:
           STATICRYPT_PASSWORD: ${{ secrets.PAGE_PASSWORD }}
         run: |
           mkdir -p work site
-          npx --yes staticrypt@3.5.4 work/index.html -c false -d site --short --remember 30 \
+          npx --yes staticrypt@3.5.4 work/index.html -c false -d site --short --remember 30 -t login-template.html \
             --template-title "my_ktima — Προσφορά προς τα μέλη ΤΕΕ Ηλείας" \
             --template-instructions "Η πρόσβαση γίνεται με κωδικό." \
             --template-placeholder "Κωδικός" --template-button "Είσοδος" \
