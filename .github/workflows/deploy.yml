@@ -61,7 +61,7 @@ jobs:
           npx --yes staticrypt@3.5.4 work/index.html -c false -d site --short --remember 30 -t login-template.html \
             --template-title "my_ktima — Προσφορά προς τα μέλη ΤΕΕ Ηλείας" \
             --template-instructions "Η πρόσβαση γίνεται με κωδικό." \
-            --template-placeholder "Κωδικός" --template-button "Είσοδος" \
+            --template-placeholder "Κωδικός" --template-button "ΕΙΣΟΔΟΣ" \
             --template-error "Λάθος κωδικός" --template-remember "Να με θυμάσαι σε αυτή τη συσκευή" \
             --template-color-primary "#d4a72c" --template-color-secondary "#0d1117"
 
