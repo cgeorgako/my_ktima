@@ -57,6 +57,26 @@ function doPost(e) {
     var autoSend = !!members[amtee] && !already && !!p.getProperty('PAGE_PASSWORD');
     var reason = !members[amtee] ? 'ο ΑΜ δεν βρέθηκε στο μητρώο'
                : already ? 'ο ΑΜ έχει ξαναϋποβληθεί' : 'δεν έχει οριστεί PAGE_PASSWORD';
+    var site = p.getProperty('SITE_URL') || 'https://cgeorgako.github.io/my_ktima/';
+    var owner = p.getProperty('OWNER_EMAIL');
+    var mailErrText = '';
+    if (autoSend) {
+      try {
+        MailApp.sendEmail({
+          to: email, name: 'my_ktima — ΤΕΕ Ηλείας',
+          subject: 'my_ktima — Κωδικός πρόσβασης',
+          body: 'Αγαπητέ/ή συνάδελφε,\n\nο κωδικός πρόσβασης για το my_ktima είναι:\n\n    ' +
+                p.getProperty('PAGE_PASSWORD') + '\n\nΣελίδα εισόδου: ' + site +
+                '\n\nΟ κωδικός προορίζεται αποκλειστικά για τα μέλη του ΤΕΕ. Παρακαλούμε να μην κοινοποιηθεί.\n\n' +
+                'Τεχνικό Γραφείο Μελετών — Προσφορά προς τα μέλη ΤΕΕ Ηλείας'
+        });
+        console.log('Email εστάλη προς ' + email + ' · υπόλοιπο ημερήσιας ποσόστωσης: ' + MailApp.getRemainingDailyQuota());
+      } catch (mailErr) {
+        mailErrText = String(mailErr);
+        console.error('Αποτυχία αποστολής email: ' + mailErrText);
+        autoSend = false; reason = 'αποτυχία αποστολής email';
+      }
+    }
     var status = autoSend ? 'Κωδικός: εστάλη αυτόματα' : 'Κωδικός: ΕΚΚΡΕΜΕΙ ΕΛΕΓΧΟΣ (' + reason + ')';
     var notes = 'ΑΜ ΤΕΕ: ' + amtee + ' | Ειδικότητα: ' + spec + ' | Έδρα: ' + seat +
                 ' | Αίτημα: ' + Utilities.formatDate(new Date(), 'Europe/Athens', 'dd/MM/yyyy HH:mm') +
@@ -72,28 +92,14 @@ function doPost(e) {
                                        payload: JSON.stringify(body), muteHttpExceptions: true });
     if (put.getResponseCode() > 299) throw new Error('GitHub PUT ' + put.getResponseCode());
 
-    // Αποστολή email ΜΟΝΟ αφού η αίτηση έχει αποθηκευτεί
-    var site = p.getProperty('SITE_URL') || 'https://cgeorgako.github.io/my_ktima/';
-    var owner = p.getProperty('OWNER_EMAIL');
-    if (autoSend) {
+    // Ειδοποίηση ιδιοκτήτη για ό,τι δεν στάλθηκε αυτόματα
+    if (!autoSend && owner) {
       try {
-        MailApp.sendEmail({
-          to: email, name: 'my_ktima — ΤΕΕ Ηλείας',
-          subject: 'my_ktima — Κωδικός πρόσβασης',
-          body: 'Αγαπητέ/ή συνάδελφε,\n\nο κωδικός πρόσβασης για το my_ktima είναι:\n\n    ' +
-                p.getProperty('PAGE_PASSWORD') + '\n\nΣελίδα εισόδου: ' + site +
-                '\n\nΟ κωδικός προορίζεται αποκλειστικά για τα μέλη του ΤΕΕ. Παρακαλούμε να μην κοινοποιηθεί.\n\n' +
-                'Τεχνικό Γραφείο Μελετών — Προσφορά προς τα μέλη ΤΕΕ Ηλείας'
-        });
-      } catch (mailErr) {
-        console.error('Αποτυχία αποστολής email: ' + mailErr);
-        if (owner) MailApp.sendEmail(owner, 'my_ktima — ΑΠΕΤΥΧΕ η αποστολή κωδικού',
-          'Η αίτηση καταχωρίστηκε αλλά ο κωδικός ΔΕΝ εστάλη.\n' + notes + '\nEmail: ' + email);
-      }
-    } else if (owner) {
-      MailApp.sendEmail(owner, 'my_ktima — Αίτημα που χρειάζεται έλεγχο',
-        'Νέο αίτημα χωρίς αυτόματη αποστολή (' + reason + ').\n\nΟνοματεπώνυμο: ' + name +
-        '\nΑΜ ΤΕΕ: ' + amtee + '\nΕιδικότητα: ' + spec + '\nΈδρα: ' + seat + '\nEmail: ' + email);
+        MailApp.sendEmail(owner, 'my_ktima — Αίτημα που χρειάζεται έλεγχο',
+          'Νέο αίτημα χωρίς αυτόματη αποστολή (' + reason + ').' + (mailErrText ? '\nΣφάλμα: ' + mailErrText : '') +
+          '\n\nΟνοματεπώνυμο: ' + name + '\nΑΜ ΤΕΕ: ' + amtee + '\nΕιδικότητα: ' + spec +
+          '\nΈδρα: ' + seat + '\nEmail: ' + email);
+      } catch (e2) { console.error('Αποτυχία ειδοποίησης ιδιοκτήτη: ' + e2); }
     }
     return out_('ok');
   } catch (err) {
