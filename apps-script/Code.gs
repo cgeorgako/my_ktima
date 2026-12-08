@@ -7,6 +7,14 @@
  *   GH_REPO    π.χ.  cgeorgako/my_ktima-data
  *   GH_PATH    προαιρετικό, προεπιλογή  contacts.csv
  *   GH_BRANCH  προαιρετικό, προεπιλογή  main
+ *   PAGE_PASSWORD  ο κωδικός εισόδου που στέλνεται στα μέλη (ΜΟΝΟ εδώ, ποτέ στον κώδικα)
+ *   OWNER_EMAIL    email που ειδοποιείται για αιτήματα εκτός μητρώου ή επαναλαμβανόμενα
+ *   SITE_URL       προαιρετικό, προεπιλογή  https://cgeorgako.github.io/my_ktima/
+ *   GH_MEMBERS_PATH προαιρετικό, προεπιλογή  members.csv (ένας ΑΜ ΤΕΕ ανά γραμμή, στο ίδιο repo)
+ *
+ * Ροή: αν ο ΑΜ ΤΕΕ υπάρχει στο members.csv ΚΑΙ δεν έχει υποβληθεί ξανά, ο κωδικός στέλνεται
+ * αυτόματα στο email της αίτησης. Σε κάθε άλλη περίπτωση η αίτηση καταχωρίζεται ως
+ * «Εκκρεμεί έλεγχος» και ειδοποιείται ο OWNER_EMAIL (χωρίς κωδικό στο μήνυμα).
  * Deploy: Deploy → New deployment → Web app → Execute as: Me, Who has access: Anyone.
  */
 var HEADER = ['First Name', 'Last Name', 'Organization Name', 'Organization Title',
@@ -43,8 +51,16 @@ function doPost(e) {
     if (text.toLowerCase().indexOf(',' + csv_(email).toLowerCase() + '\n') !== -1 ||
         text.toLowerCase().indexOf(',' + csv_(email).toLowerCase() + '\r') !== -1) return out_('ok'); // διπλό αίτημα
 
+    // Έλεγχος μητρώου: ο ΑΜ πρέπει να υπάρχει στη λίστα και να μην έχει ξαναϋποβληθεί
+    var members = loadMembers_(repo, branch, headers, p.getProperty('GH_MEMBERS_PATH') || 'members.csv');
+    var already = text.indexOf('ΑΜ ΤΕΕ: ' + amtee + ' |') !== -1;
+    var autoSend = !!members[amtee] && !already && !!p.getProperty('PAGE_PASSWORD');
+    var reason = !members[amtee] ? 'ο ΑΜ δεν βρέθηκε στο μητρώο'
+               : already ? 'ο ΑΜ έχει ξαναϋποβληθεί' : 'δεν έχει οριστεί PAGE_PASSWORD';
+    var status = autoSend ? 'Κωδικός: εστάλη αυτόματα' : 'Κωδικός: ΕΚΚΡΕΜΕΙ ΕΛΕΓΧΟΣ (' + reason + ')';
     var notes = 'ΑΜ ΤΕΕ: ' + amtee + ' | Ειδικότητα: ' + spec + ' | Έδρα: ' + seat +
-                ' | Αίτημα: ' + Utilities.formatDate(new Date(), 'Europe/Athens', 'dd/MM/yyyy HH:mm');
+                ' | Αίτημα: ' + Utilities.formatDate(new Date(), 'Europe/Athens', 'dd/MM/yyyy HH:mm') +
+                ' | ' + status;
     var row = [name, '', seat, spec, notes, 'my_ktima', '* Work', email];
     if (text.slice(-1) !== '\n') text += '\n';
     text += row.map(csv_).join(',') + '\n';
@@ -55,6 +71,30 @@ function doPost(e) {
     var put = UrlFetchApp.fetch(url, { method: 'put', headers: headers, contentType: 'application/json',
                                        payload: JSON.stringify(body), muteHttpExceptions: true });
     if (put.getResponseCode() > 299) throw new Error('GitHub PUT ' + put.getResponseCode());
+
+    // Αποστολή email ΜΟΝΟ αφού η αίτηση έχει αποθηκευτεί
+    var site = p.getProperty('SITE_URL') || 'https://cgeorgako.github.io/my_ktima/';
+    var owner = p.getProperty('OWNER_EMAIL');
+    if (autoSend) {
+      try {
+        MailApp.sendEmail({
+          to: email, name: 'my_ktima — ΤΕΕ Ηλείας',
+          subject: 'my_ktima — Κωδικός πρόσβασης',
+          body: 'Αγαπητέ/ή συνάδελφε,\n\nο κωδικός πρόσβασης για το my_ktima είναι:\n\n    ' +
+                p.getProperty('PAGE_PASSWORD') + '\n\nΣελίδα εισόδου: ' + site +
+                '\n\nΟ κωδικός προορίζεται αποκλειστικά για τα μέλη του ΤΕΕ. Παρακαλούμε να μην κοινοποιηθεί.\n\n' +
+                'Τεχνικό Γραφείο Μελετών — Προσφορά προς τα μέλη ΤΕΕ Ηλείας'
+        });
+      } catch (mailErr) {
+        console.error('Αποτυχία αποστολής email: ' + mailErr);
+        if (owner) MailApp.sendEmail(owner, 'my_ktima — ΑΠΕΤΥΧΕ η αποστολή κωδικού',
+          'Η αίτηση καταχωρίστηκε αλλά ο κωδικός ΔΕΝ εστάλη.\n' + notes + '\nEmail: ' + email);
+      }
+    } else if (owner) {
+      MailApp.sendEmail(owner, 'my_ktima — Αίτημα που χρειάζεται έλεγχο',
+        'Νέο αίτημα χωρίς αυτόματη αποστολή (' + reason + ').\n\nΟνοματεπώνυμο: ' + name +
+        '\nΑΜ ΤΕΕ: ' + amtee + '\nΕιδικότητα: ' + spec + '\nΈδρα: ' + seat + '\nEmail: ' + email);
+    }
     return out_('ok');
   } catch (err) {
     console.error(String(err));
@@ -62,6 +102,21 @@ function doPost(e) {
   } finally {
     try { lock.releaseLock(); } catch (x) {}
   }
+}
+
+// Επιστρέφει αντικείμενο {ΑΜ: true} από το members.csv του ιδιωτικού repo
+function loadMembers_(repo, branch, headers, path) {
+  var h = { Authorization: headers.Authorization, Accept: 'application/vnd.github.raw',
+            'X-GitHub-Api-Version': headers['X-GitHub-Api-Version'] };
+  var r = UrlFetchApp.fetch('https://api.github.com/repos/' + repo + '/contents/' +
+                            encodeURIComponent(path) + '?ref=' + branch, { headers: h, muteHttpExceptions: true });
+  var m = {};
+  if (r.getResponseCode() !== 200) { console.error('members.csv: GitHub ' + r.getResponseCode()); return m; }
+  r.getContentText('UTF-8').split(/\r?\n/).forEach(function (l) {
+    l = l.trim().replace(/^"|"$/g, '');
+    if (/^[0-9]{1,8}$/.test(l)) m[l] = true;
+  });
+  return m;
 }
 
 function clean_(s) { return String(s == null ? '' : s).replace(/[\r\n\t]+/g, ' ').replace(/\s+/g, ' ').trim(); }
