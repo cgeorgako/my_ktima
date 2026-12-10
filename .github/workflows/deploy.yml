@@ -73,6 +73,11 @@ jobs:
           node -e 'const fs=require("fs");fs.writeFileSync("site/zitisi.html",fs.readFileSync("zitisi.html","utf8").replace("__APPS_SCRIPT_URL__",process.env.APPS_SCRIPT_URL||"__APPS_SCRIPT_URL__"))'
           test -s site/zitisi.html
 
+      - name: Σελίδα οδηγιών χρήσης (μη κρυπτογραφημένη, χωρίς περιεχόμενο της εφαρμογής)
+        run: |
+          cp odigies.html site/odigies.html
+          test -s site/odigies.html
+
       - name: Έλεγχος ότι η σελίδα είναι πράγματι κρυπτογραφημένη
         run: |
           test -s site/index.html

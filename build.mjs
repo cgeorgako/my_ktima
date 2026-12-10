@@ -38,6 +38,13 @@ html = html.replace(re, '');
 if (!FOOTER_RE.test(html)) fail('δεν βρέθηκε το footer της εφαρμογής στην πηγή');
 html = html.replace(FOOTER_RE, () => FOOTER_NEW);
 
+// --- 2β. κουμπί «Οδηγίες χρήσης» πάνω από το «Καθαρισμός» (ανοίγει το odigies.html σε νέα καρτέλα) ---
+const GUIDE_BTN = '<button id="mapGuideBtn" class="act btn-secondary" type="button" title="Οδηγίες χρήσης της εφαρμογής" onclick="window.open(\'odigies.html\',\'_blank\',\'noopener\')">📖 Οδηγίες χρήσης</button>\n      ';
+const CLEAR_RE = /<button id="mapClearBtn"/;
+if (!CLEAR_RE.test(html)) fail('δεν βρέθηκε το κουμπί «Καθαρισμός» (mapClearBtn) για την προσθήκη των Οδηγιών χρήσης');
+html = html.replace(CLEAR_RE, m => GUIDE_BTN + m);
+if (!html.includes('id="mapGuideBtn"')) fail('το κουμπί «Οδηγίες χρήσης» δεν εισήχθη');
+
 // --- 3. έλεγχοι ασφαλείας ---
 const forbidden = [
   /synoliko/i, /synUpdate/i, /synSig/i, /SynBanner/i,
