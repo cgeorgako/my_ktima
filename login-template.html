@@ -5,6 +5,8 @@
         <title>/*[|template_title|]*/0</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
 
+        <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzE5MWMyMiIvPjxwYXRoIGQ9Ik0yNTYgNDU2QzIxNiAzOTIgMTA4IDMwNiAxMDggMjA0YTE0OCAxNDggMCAwIDEgMjk2IDBjMCAxMDItMTA4IDE4OC0xNDggMjUyWiIgZmlsbD0iI2U5YmQzYSIvPjxwYXRoIGQ9Ik0xNzQgMTQyTDMzOCAxMjJMMzI4IDI5MEwxODggMjc4WiIgZmlsbD0iIzE5MWMyMiIgc3Ryb2tlPSIjMTkxYzIyIiBzdHJva2Utd2lkdGg9IjIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE3NCAxNDJMMjQ2IDEzM0wyNDAgMjgyTDE4OCAyNzhaIiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTI2MiAxMzFMMzM4IDEyMkwzMzQgMTk0TDI1OSAyMDBaIiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTI1OCAyMTZMMzMzIDIxMEwzMjggMjkwTDI1NSAyODRaIiBmaWxsPSIjZTliZDNhIi8+PC9zdmc+" />
+
         <!-- do not cache this page -->
         <meta http-equiv="cache-control" content="max-age=0" />
         <meta http-equiv="cache-control" content="no-cache" />
@@ -199,24 +201,20 @@
                 text-align: center;
             }
             .staticrypt-instructions { margin: 0 0 8px; text-align: center; }
+            .brand-logo { display: block; width: 92px; height: 92px; margin: 0 auto 16px; border-radius: 22%; box-shadow: 0 0 0 1px rgba(233, 189, 58, 0.45), 0 10px 26px rgba(0, 0, 0, 0.45); }
             .brand {
                 margin: 0;
-                font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
-                font-size: 3.4rem;
-                font-weight: 800;
-                line-height: 1.05;
-                letter-spacing: 0.02em;
-                background: linear-gradient(135deg, #f6d878 0%, #d4a72c 55%, #b8861b 100%);
-                -webkit-background-clip: text;
-                background-clip: text;
-                -webkit-text-fill-color: transparent;
-                color: #d4a72c;
+                font-size: 2.7rem;
+                font-weight: 700;
+                line-height: 1.1;
+                letter-spacing: -0.01em;
+                color: #f1f4f8;
             }
-            .brand .us { color: #2db4aa; -webkit-text-fill-color: #2db4aa; font-weight: 300; }
+            .brand .us { color: #e9bd3a; }
             .brand-rule {
                 width: 64px; height: 3px; margin: 14px auto 16px;
                 border-radius: 2px;
-                background: linear-gradient(90deg, #d4a72c, #2db4aa);
+                background: linear-gradient(90deg, #e9bd3a, #c9a227);
             }
             .brand-sub { text-wrap: balance;
                 margin: 0 0 6px;
@@ -278,7 +276,8 @@
             .login-foot { margin-top: 22px; font-size: 0.78rem; color: #5d6877; }
             @media (max-width: 480px) {
                 .staticrypt-form { padding: 36px 24px 30px; }
-                .brand { font-size: 2.8rem; }
+                .brand { font-size: 2.3rem; }
+                .brand-logo { width: 76px; height: 76px; margin-bottom: 12px; }
             }
         </style>
     </head>
@@ -292,6 +291,7 @@
             <div class="staticrypt-page">
                 <div class="staticrypt-form">
                     <div class="staticrypt-instructions">
+                        <svg class="brand-logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#191c22"/><path d="M256 456C216 392 108 306 108 204a148 148 0 0 1 296 0c0 102-108 188-148 252Z" fill="#e9bd3a"/><path d="M174 142L338 122L328 290L188 278Z" fill="#191c22" stroke="#191c22" stroke-width="22" stroke-linejoin="round"/><path d="M174 142L246 133L240 282L188 278Z" fill="#fff"/><path d="M262 131L338 122L334 194L259 200Z" fill="#fff"/><path d="M258 216L333 210L328 290L255 284Z" fill="#e9bd3a"/></svg>
                         <h1 class="brand">my<span class="us">_</span>ktima</h1>
                         <div class="brand-rule"></div>
                         <p class="brand-sub">Προσφορά προς τα μέλη ΤΕΕ Ηλείας</p>
