@@ -89,6 +89,14 @@ tr:nth-child(even) td{background:rgba(16,24,40,.025)}
 .tag{display:inline-block; font-size:12px; padding:1px 8px; border-radius:999px; border:1px solid var(--teal); color:var(--teal)}
 .grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px}
 @media(max-width:760px){.grid2{grid-template-columns:1fr} .logo{font-size:36px; gap:12px} .logo svg{width:60px; height:60px} td:first-child{white-space:normal}}
+@media(max-width:760px){
+  table.layers,table.layers tbody,table.layers tr,table.layers td{display:block; width:100%}
+  table.layers thead,table.layers td.none{display:none}
+  table.layers tr{border:1px solid var(--line); border-radius:10px; margin:10px 0; padding:10px 14px; background:var(--panel)}
+  table.layers td,table.layers tr:nth-child(even) td{border:0; padding:2px 0; background:none}
+  table.layers td[data-th]{color:var(--muted); font-size:14px}
+  table.layers td[data-th]::before{content:attr(data-th)}
+}
 footer{margin-top:54px; border-top:1px solid var(--line); padding:26px 0 40px; color:var(--muted); font-size:14px; text-align:center}
 #lb{
   position:fixed; inset:0; background:rgba(0,0,0,.92); display:none; z-index:99;
@@ -175,8 +183,32 @@ footer{margin-top:54px; border-top:1px solid var(--line); padding:26px 0 40px; c
   <h3>Επιλογή απευθείας από τον χάρτη</h3>
   <p>Κάνε <strong>κλικ πάνω σε ένα γεωτεμάχιο</strong> για να βρεθεί ο ΚΑΕΚ του (σχετική υπόδειξη εμφανίζεται κάτω από τον χάρτη). Με τα κουμπιά «+» και «−» ή τον τροχό του ποντικιού μεγεθύνεις και σμικρύνεις.</p>
 
-  <h3>Αλλαγή υποβάθρου</h3>
-  <p>Το εικονίδιο στοιβαγμένων επιπέδων πάνω δεξιά στον χάρτη ανοίγει τη λίστα υποβάθρων και επιπέδων (π.χ. δορυφορική εικόνα, χάρτης δρόμων). Σε κινητό το εικονίδιο κρύβεται όσο είναι ανοιχτή η κάρτα γεωτεμαχίου και επανέρχεται μόλις την κλείσεις.</p>
+  <h3 id="epipeda">Υπόβαθρα και επίπεδα χάρτη (layers)</h3>
+  <p>Το εικονίδιο στοιβαγμένων επιπέδων πάνω δεξιά στον χάρτη ανοίγει τη λίστα. Επιλέγεις <strong>ένα υπόβαθρο</strong> και <strong>όσα επίπεδα</strong> θέλεις ταυτόχρονα. Σε κινητό το εικονίδιο κρύβεται όσο είναι ανοιχτή η κάρτα γεωτεμαχίου και επανέρχεται μόλις την κλείσεις.</p>
+  <table>
+    <thead><tr><th>Υπόβαθρο</th><th>Τι δείχνει</th></tr></thead>
+    <tbody>
+      <tr><td>Δορυφορικό</td><td>Δορυφορική εικόνα της Esri. Είναι η προεπιλογή.</td></tr>
+      <tr><td>Google Earth</td><td>Δορυφορική εικόνα της Google. Χρήσιμη για σύγκριση, όταν η εικόνα της Esri δεν είναι καθαρή ή πρόσφατη στην περιοχή.</td></tr>
+      <tr><td>Χάρτης (OSM)</td><td>Χάρτης δρόμων και οικισμών του OpenStreetMap.</td></tr>
+    </tbody>
+  </table>
+  <table class="layers">
+    <thead><tr><th>Επίπεδο (layer)</th><th>Τι δείχνει</th><th>Ελάχιστο ζουμ</th></tr></thead>
+    <tbody>
+      <tr><td>Ετικέτες (οδοί/οικισμοί)</td><td>Ονόματα οδών και οικισμών πάνω από τη δορυφορική εικόνα. Είναι ενεργό από την αρχή και κλείνει αυτόματα στον «Χάρτη (OSM)».</td><td class="none">—</td></tr>
+      <tr><td>🏺 Αρχαιολογικές Ζώνες</td><td>Αρχαιολογικές ζώνες προστασίας από τον χάρτη του ΤΕΕ (μωβ).</td><td data-th="Ελάχιστο ζουμ: ">12</td></tr>
+      <tr><td>🌲 Δασικός χάρτης</td><td>Κυρωμένος δασικός χάρτης με τον χαρακτηρισμό κάθε έκτασης (πράσινο). Οι εκτάσεις ΑΑ και ΠΑ εμφανίζονται μόνο με περίγραμμα.</td><td data-th="Ελάχιστο ζουμ: ">14</td></tr>
+      <tr><td>🔵 Natura 2000</td><td>Περιοχές SCI/SAC (συνεχές περίγραμμα) και SPA (διακεκομμένο).</td><td data-th="Ελάχιστο ζουμ: ">10</td></tr>
+      <tr><td>💧 Σημεία υδροληψίας (ΕΜΣΥ)</td><td>Σημεία του Εθνικού Μητρώου Σημείων Υδροληψίας (ΥΠΕΝ) ως γαλάζιες κουκκίδες. Με κλικ σε σημείο εμφανίζονται τα διαθέσιμα στοιχεία του: κωδικός ΕΜΣΥ, είδος, καθεστώς χρήσης, βάθος, παροχή και συντεταγμένες ΕΓΣΑ87.</td><td data-th="Ελάχιστο ζουμ: ">15</td></tr>
+      <tr><td>💶 Ζώνες Αντικ. Αξιών</td><td>Ζώνες αντικειμενικών αξιών της ΑΑΔΕ (υπηρεσία του 2021). Επιβεβαίωσε την ισχύουσα τιμή ζώνης στην ΑΑΔΕ.</td><td class="none">—</td></tr>
+    </tbody>
+  </table>
+  <div class="card notice">
+    <strong class="t">Ενεργοποίησες ένα επίπεδο και δεν βλέπεις τίποτα;</strong>
+    Μεγέθυνε με το «+». Ο αριθμός «Ελάχιστο ζουμ» είναι το επίπεδο μεγέθυνσης από το οποίο αρχίζει να εμφανίζεται. Αν δεν φανεί ούτε τότε, πιθανόν δεν υπάρχουν στοιχεία στην περιοχή ή η υπηρεσία που τα παρέχει δεν ανταποκρίνεται.
+  </div>
+  <p>Όταν είναι ενεργά τα επίπεδα «Αρχαιολογικές Ζώνες», «Δασικός χάρτης» ή «Natura 2000», η κάρτα γεωτεμαχίου δείχνει και αν το γεωτεμάχιο εμπίπτει σε αυτά.</p>
 
   <h3>Ανοιχτή ή σκούρα εμφάνιση (light / dark)</h3>
   <p>Η εφαρμογή ανοίγει με ανοιχτά χρώματα. Το κουμπί 🌙 πάνω δεξιά αλλάζει σε σκούρα εμφάνιση και το ☀️ επαναφέρει την ανοιχτή. Η επιλογή αποθηκεύεται στη συσκευή σου. Η εκτύπωση και το PDF βγαίνουν πάντα με ανοιχτά χρώματα.</p>
